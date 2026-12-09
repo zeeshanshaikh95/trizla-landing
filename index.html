@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trizla - Free offline CRM for local businesses</title>
+<meta name="description" content="Trizla is a free, offline-first CRM for salons, clinics, gyms, shops and freelancers. Customers, bookings, follow-ups, invoices, payments and expenses in one Android app. No account, no cloud, no ads.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:title" content="Trizla - your whole business, in your pocket">
+<meta property="og:description" content="Free offline CRM for local businesses: customers, bookings, invoices, payments and profit.">
+<meta property="og:image" content="assets/feature.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --ink: #14243F;
+    --ink-soft: #22375A;
+    --teal: #0F766E;
+    --teal-soft: #D9F2EC;
+    --coral: #E85D3F;
+    --coral-soft: #FDE7E0;
+    --paper: #F7F6F1;
+    --card: #FFFFFF;
+    --muted: #5D6675;
+    --line: #E6E2D8;
+    --shadow: 0 18px 50px rgba(20, 36, 63, .12);
+    --radius: 20px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #EDF2F7;
+      --ink-soft: #C8D4E3;
+      --teal: #2DD4BF;
+      --teal-soft: #123F3A;
+      --coral: #FF8A70;
+      --coral-soft: #46231B;
+      --paper: #0B1211;
+      --card: #131F1D;
+      --muted: #A3AFBE;
+      --line: #26332F;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+  .icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .nav { display: flex; align-items: center; gap: 26px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 14px; font-weight: 500; }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--coral); color: #fff; box-shadow: 0 10px 24px rgba(232, 93, 63, .28); }
+  .btn-primary:hover { box-shadow: 0 14px 30px rgba(232, 93, 63, .36); }
+  .btn-ghost { border-color: var(--line); background: var(--card); color: var(--ink); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .nav .btn { padding: 9px 16px; font-size: 13px; }
+  .menu-btn { display: none; margin-left: auto; background: none; border: 0; color: var(--ink); padding: 8px; }
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav { gap: 12px; }
+    .nav .btn { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+      background: var(--paper); border-bottom: 1px solid var(--line); padding: 18px 20px 24px; gap: 16px;
+    }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 72px 0 40px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -120px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--teal) 22%, transparent), transparent 65%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 380px; height: 380px; left: -160px; bottom: -160px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--coral) 18%, transparent), transparent 65%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+  h1 {
+    font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.035em;
+    margin: 20px 0 18px; font-weight: 850;
+  }
+  h1 .accent { color: var(--teal); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 12.5px; color: var(--muted); }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-meta .icon { width: 16px; height: 16px; color: var(--teal); }
+
+  .phone-stage { display: flex; justify-content: center; position: relative; }
+  .phone {
+    width: min(290px, 100%); border-radius: 36px; padding: 10px;
+    background: linear-gradient(160deg, #1d2f4c, #0d1728);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.08) inset;
+    transform: rotate(2deg);
+  }
+  .phone-screen { border-radius: 28px; overflow: hidden; background: #000; }
+  .phone img { width: 100%; }
+  .float-badge {
+    position: absolute; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+  }
+  .float-badge .icon { width: 16px; height: 16px; color: var(--teal); }
+  .fb-1 { left: -6px; top: 56px; }
+  .fb-2 { right: -10px; bottom: 64px; }
+  @media (max-width: 900px) {
+    .hero { padding-top: 44px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .phone-stage { order: -1; }
+    .phone { transform: none; width: 230px; }
+    .fb-1 { left: 6%; top: 20px; }
+    .fb-2 { right: 6%; bottom: 30px; }
+  }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    margin: 46px 0 0;
+  }
+  .stat { background: var(--card); padding: 20px 22px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -.02em; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 78px 0; }
+  .section-head { max-width: 640px; margin-bottom: 40px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.03em; margin: 12px 0 12px; font-weight: 820; }
+  .section-head p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .feature {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 20px; transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .feature .icon-wrap {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--teal-soft); color: var(--teal); margin-bottom: 14px;
+  }
+  .feature:nth-child(3n) .icon-wrap { background: var(--coral-soft); color: var(--coral); }
+  .feature h3 { font-size: 15px; margin: 0 0 5px; letter-spacing: -.01em; }
+  .feature p { font-size: 13px; color: var(--muted); margin: 0; }
+  @media (max-width: 1020px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .features { grid-template-columns: 1fr; } }
+
+  /* ---------- screenshots ---------- */
+  .shots-section { background: color-mix(in srgb, var(--teal) 5%, var(--paper)); border-block: 1px solid var(--line); }
+  .shots {
+    display: flex; gap: 22px; overflow-x: auto; padding: 6px 4px 26px;
+    scroll-snap-type: x mandatory; scrollbar-width: thin;
+  }
+  .shot { flex: 0 0 232px; scroll-snap-align: start; }
+  .shot .frame {
+    border-radius: 26px; padding: 8px; background: linear-gradient(160deg, #1d2f4c, #0d1728);
+    box-shadow: var(--shadow);
+  }
+  .shot img { border-radius: 19px; }
+  .shot p { text-align: center; font-size: 12.5px; color: var(--muted); margin: 10px 0 0; font-weight: 600; }
+
+  /* ---------- trades ---------- */
+  .trades { display: flex; flex-wrap: wrap; gap: 10px; }
+  .trade {
+    padding: 10px 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+    font-size: 13.5px; font-weight: 600;
+  }
+  .trade b { color: var(--teal); font-weight: 800; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { padding: 26px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); position: relative; }
+  .step .num {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--ink); color: var(--paper); font-weight: 800; font-size: 15px; margin-bottom: 16px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- pricing ---------- */
+  .pricing { display: flex; justify-content: center; }
+  .price-card {
+    width: min(520px, 100%); background: var(--card); border: 1px solid var(--line);
+    border-radius: 28px; padding: 40px 38px; box-shadow: var(--shadow); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .price-card::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 6px;
+    background: linear-gradient(90deg, var(--teal), var(--coral));
+  }
+  .price-card .amount { font-size: 58px; font-weight: 850; letter-spacing: -.04em; line-height: 1; margin: 12px 0 6px; }
+  .price-card .amount small { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .price-card ul { list-style: none; padding: 0; margin: 26px 0; text-align: left; display: grid; gap: 11px; }
+  .price-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+  .price-card li .icon { width: 18px; height: 18px; color: var(--teal); flex: none; margin-top: 2px; }
+
+  /* ---------- faq ---------- */
+  .faq { display: grid; gap: 12px; max-width: 820px; }
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px;
+  }
+  details[open] { padding-bottom: 18px; }
+  summary {
+    list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 15px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--teal); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* ---------- download ---------- */
+  .download-band { padding: 0 0 78px; }
+  .download-inner {
+    background: #14243F; color: #fff; border-radius: 32px; padding: 54px 48px;
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .download-inner { background: #16263F; box-shadow: inset 0 0 0 1px #2A3C5A; }
+  }
+  .download-inner::after {
+    content: ""; position: absolute; width: 340px; height: 340px; right: -90px; top: -120px;
+    background: radial-gradient(circle, rgba(232,93,63,.4), transparent 65%); border-radius: 50%;
+  }
+  .download-inner h2 { color: #fff; margin-top: 0; }
+  .download-inner p { color: #C3CEDC; margin: 0; font-size: 15px; }
+  .download-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; z-index: 1; }
+  .download-actions .btn { width: 100%; }
+  .download-actions .btn-ghost { background: transparent; border-color: rgba(255,255,255,.22); color: #fff; }
+  .download-note { font-size: 11.5px; color: #93A2B5; text-align: center; }
+  @media (max-width: 800px) {
+    .download-inner { grid-template-columns: 1fr; padding: 38px 28px; }
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; }
+  .footer-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .footer-row a { color: var(--muted); text-decoration: none; }
+  .footer-row a:hover { color: var(--ink); }
+  .footer-links { display: flex; gap: 20px; }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.2A6.2 6.2 0 0 1 21.2 20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.4"/><rect x="9.5" y="4" width="5" height="10" rx="1.4"/><rect x="16" y="4" width="5" height="13" rx="1.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2.8h12v18.4l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 10.5h6M9 14h3.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 9.5h18"/><path d="M16.5 14.5h1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="12" width="3" height="5" rx=".8"/><rect x="13" y="8.5" width="3" height="8.5" rx=".8"/><rect x="18" y="5.5" width="2.4" height="11.5" rx=".8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l2 5-2 1.6a12 12 0 0 0 5.4 5.4L16 13l5 2-.5 2.4a2.4 2.4 0 0 1-2.6 1.9C10.5 18.6 5.4 13.5 4.7 6.1a2.4 2.4 0 0 1 1.9-2.6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 5-3.4 8.2-8 9.2C7.4 20.2 4 17 4 12V6z"/><path d="m8.8 11.8 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 7.5a17 17 0 0 1 20 0M5.5 11a12 12 0 0 1 13 0M9 14.5a7 7 0 0 1 6 0"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/><path d="m3 3 18 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v5h-5"/><path d="M12 8v5l3.2 2"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="Trizla icon">
+      Trizla
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+    </nav>
+    <a class="btn btn-primary" href="#download">
+      <svg class="icon" style="width:16px;height:16px"><use href="#i-download"/></svg>
+      Get the app
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Offline CRM for local business</span>
+        <h1>Your whole business, <span class="accent">in your pocket.</span></h1>
+        <p class="lede">
+          Trizla keeps customers, bookings, follow-ups, invoices, payments and expenses in one
+          quiet Android app built for salons, clinics, gyms, shops, real estate and freelancers.
+          No account. No cloud. No ads.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="downloads/trizla.apk">
+            <svg class="icon" style="width:18px;height:18px"><use href="#i-download"/></svg>
+            Download for Android
+          </a>
+          <a class="btn btn-ghost" href="#features">See what's inside</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg class="icon"><use href="#i-wifi-off"/></svg> Works without internet</span>
+          <span><svg class="icon"><use href="#i-lock"/></svg> No sign-up</span>
+          <span><svg class="icon"><use href="#i-check"/></svg> Free to use</span>
+        </div>
+      </div>
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="assets/screens/01-today.png" alt="Trizla Today screen">
+          </div>
+        </div>
+        <div class="float-badge fb-1"><svg class="icon"><use href="#i-bell"/></svg> Follow-up due</div>
+        <div class="float-badge fb-2"><svg class="icon"><use href="#i-wallet"/></svg> Payment received</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>8</b><span>Business templates</span></div>
+        <div class="stat"><b>100%</b><span>Offline, on your phone</span></div>
+        <div class="stat"><b>0</b><span>Accounts or cloud needed</span></div>
+        <div class="stat"><b>₹0</b><span>Free to use</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Everything in one app</div>
+        <h2>Small business tools without the enterprise bloat.</h2>
+        <p>Each screen is designed for one owner on one phone - fast to open, easy to read, and fully usable with no signal.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-today"/></svg></div>
+          <h3>Today at a glance</h3>
+          <p>Follow-ups due, today's bookings and pending payments on one screen.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-users"/></svg></div>
+          <h3>Customers organized</h3>
+          <p>Search, tags, custom fields, a timeline per customer and duplicate merging.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-bell"/></svg></div>
+          <h3>Follow-ups that don't slip</h3>
+          <p>Set one reminder or a Day 2·5·9 loop; alarms fire even after a reboot.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-board"/></svg></div>
+          <h3>A work board per trade</h3>
+          <p>Stages that match your business - enquiry to visit to follow-up. Drag cards along.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-calendar"/></svg></div>
+          <h3>Bookings, no clashes</h3>
+          <p>Day and list views with day-before and one-hour reminder alarms.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-receipt"/></svg></div>
+          <h3>Invoices, estimates, receipts</h3>
+          <p>Four PDF layouts with your logo, accent color, signature and UPI QR.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-wallet"/></svg></div>
+          <h3>Payments that match reality</h3>
+          <p>Record cash, UPI or card - full or partial. The balance stays visible until it's paid.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-chart"/></svg></div>
+          <h3>Expenses and real profit</h3>
+          <p>Log rent, supplies and salaries, then see profit - not just income.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-spark"/></svg></div>
+          <h3>Reports that answer questions</h3>
+          <p>Money received, outstanding ageing, top customers, new customers, bookings done.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-phone"/></svg></div>
+          <h3>Call, WhatsApp, SMS</h3>
+          <p>One tap from any customer, with a post-call sheet to log what happened.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-bell"/></svg></div>
+          <h3>Leads captured as drafts</h3>
+          <p>Missed calls, WhatsApp and SMS become draft leads - you confirm before they're customers.</p>
+        </article>
+        <article class="feature">
+          <div class="icon-wrap"><svg class="icon"><use href="#i-shield"/></svg></div>
+          <h3>Private by design</h3>
+          <p>No internet permission, no analytics, no ad SDKs. JSON backup, CSV export, one-tap wipe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="shots-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">A look inside</div>
+        <h2>Seven screens that run a working day.</h2>
+        <p>Swipe sideways. Everything is rendered on the phone, from the work board to the invoice PDFs.</p>
+      </div>
+      <div class="shots">
+        <div class="shot"><div class="frame"><img src="assets/screens/01-today.png" alt="Today screen" loading="lazy"></div><p>Today</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/02-customers.png" alt="Customers screen" loading="lazy"></div><p>Customers</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/03-workboard.png" alt="Work board" loading="lazy"></div><p>Work board</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/04-bookings.png" alt="Bookings screen" loading="lazy"></div><p>Bookings</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/05-invoices.png" alt="Invoices screen" loading="lazy"></div><p>Invoices</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/06-invoice-detail.png" alt="Invoice detail" loading="lazy"></div><p>Invoice detail</p></div>
+        <div class="shot"><div class="frame"><img src="assets/screens/07-reports.png" alt="Reports screen" loading="lazy"></div><p>Reports</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trades">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Made for the high street</div>
+        <h2>Pick your trade. Trizla speaks its language.</h2>
+        <p>Each template brings its own stages, services and wording - "Properties" for real estate, "Menu items" for restaurants, and so on.</p>
+      </div>
+      <div class="trades">
+        <span class="trade"><b>Salon</b> - hair, beauty & spa</span>
+        <span class="trade"><b>Clinic</b> - doctors & health</span>
+        <span class="trade"><b>Gym</b> - fitness & training</span>
+        <span class="trade"><b>Restaurant</b> - food & dining</span>
+        <span class="trade"><b>Real Estate</b> - property & site visits</span>
+        <span class="trade"><b>Freelancer</b> - design, dev & services</span>
+        <span class="trade"><b>Shop</b> - retail & orders</span>
+        <span class="trade"><b>Other</b> - any local business</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+        <h2>Three habits. One app.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Add your people</h3>
+          <p>Type them in, import your phone contacts, or let calls and messages arrive as draft leads.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Book and follow up</h3>
+          <p>Schedule a booking, move the card on the board, and let reminders bring the customer back.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Get paid and learn</h3>
+          <p>Send an invoice or estimate, record payments as they come, and watch profit in Reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-inline:auto">
+        <div class="kicker">Pricing</div>
+        <h2>Free. No asterisk.</h2>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <div style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--teal)">Trizla for Android</div>
+          <div class="amount">₹0 <small>forever</small></div>
+          <p style="color:var(--muted);margin:0">Every feature included. No trial, no ads, no account.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> Unlimited customers, bookings and invoices</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Invoice, estimate and receipt PDFs</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Payments, expenses and profit reports</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> JSON backup and CSV export</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Your data stays on your phone</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%" href="#download">Download Trizla</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Questions</div>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Does Trizla need internet?</summary>
+          <p>No. The app doesn't request the internet permission at all. Everything - customers, invoices, PDFs, QR codes - is processed on your phone.</p>
+        </details>
+        <details>
+          <summary>Where is my data stored?</summary>
+          <p>In a local database on your phone. Nothing is uploaded to a server, and there is no account. You can export a JSON backup or CSV files whenever you want.</p>
+        </details>
+        <details>
+          <summary>Can I move to a new phone?</summary>
+          <p>Yes. Export the full backup (JSON) on the old phone, copy the file, then restore it on the new one. Logo, UPI QR, service photos, templates and signature are embedded in the file.</p>
+        </details>
+        <details>
+          <summary>Which Android versions are supported?</summary>
+          <p>Android 8.0 (API 26) and newer. The app is small - about 2.5 MB - and designed to stay fast on modest phones.</p>
+        </details>
+        <details>
+          <summary>Is there an iPhone or web version?</summary>
+          <p>Not yet. Trizla is Android-first. A web version is planned for later.</p>
+        </details>
+        <details>
+          <summary>Can I use it for my business type?</summary>
+          <p>Most likely. There are templates for salons, clinics, gyms, restaurants, real estate, freelancers, shops and any other local business - each with sensible stages and services you can build on.</p>
+        </details>
+        <details>
+          <summary>How do I install it?</summary>
+          <p>Download the APK from this page, open it on your phone, and allow "Install unknown apps" for your browser when asked. Google Play release is coming soon.</p>
+        </details>
+        <details>
+          <summary>Do you share my customer data?</summary>
+          <p>No. There are no analytics, ads or cloud SDKs in the app. See the <a href="privacy.html">privacy policy</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="download-band" id="download">
+    <div class="wrap">
+      <div class="download-inner">
+        <div>
+          <h2>Try Trizla on your phone.</h2>
+          <p>Install the Android app directly, or wait for the Google Play release. Free, offline, no sign-up.</p>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary" href="downloads/trizla.apk">
+            <svg class="icon" style="width:18px;height:18px"><use href="#i-download"/></svg>
+            Download APK · 2.5 MB
+          </a>
+          <span class="btn btn-ghost" style="cursor:default;opacity:.8">Google Play - coming soon</span>
+          <div class="download-note">Android 8+ · Allow install from browser when asked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="assets/mark.png" alt="" style="width:24px;height:24px;border-radius:6px">
+      <span><strong style="color:var(--ink)">Trizla</strong> by ZS Tech</span>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="downloads/trizla.apk">Download</a>
+    </div>
+    <span>© <span id="year">2026</span> ZS Tech · zstech.space</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+</body>
+</html>
