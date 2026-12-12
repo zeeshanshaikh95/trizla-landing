@@ -276,23 +276,39 @@ h2 {
   background: color-mix(in srgb, var(--teal) 4%, var(--bg));
   border-block: 1px solid var(--line);
 }
-.shots {
-  display: flex; gap: 22px; overflow-x: auto;
-  padding: 8px 4px 28px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+.shots-wrap { position: relative; }
+.shots-wrap::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent,
+    color-mix(in srgb, var(--teal) 4%, var(--bg)));
 }
-.shot { flex: 0 0 244px; scroll-snap-align: start; }
+.shots {
+  display: flex; gap: 18px; overflow-x: auto;
+  padding: 6px 4px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shot { flex: 0 0 clamp(150px, 21vw, 236px); scroll-snap-align: start; }
 .shot .frame {
-  border-radius: 30px; padding: 8px;
+  border-radius: 28px; padding: 7px;
   background: linear-gradient(160deg, #22375A, #0B1424 60%);
   box-shadow: var(--shadow-md);
 }
-.shot img { border-radius: 22px; }
+.shot img { width: 100%; height: auto; border-radius: 21px; }
 .shot p {
-  text-align: center; font-size: 12.5px; color: var(--muted);
-  margin: 12px 0 0; font-weight: 600;
+  text-align: center; font-size: 12px; color: var(--muted);
+  margin: 10px 0 0; font-weight: 600; letter-spacing: .01em;
+}
+.shots-hint {
+  margin: 4px 0 0; font-size: 11.5px; color: var(--muted);
+  display: none;
+}
+@media (max-width: 720px) {
+  .shots-hint { display: block; }
+  .shots-section { padding: 64px 0; }
 }
 
 /* ---------- trades ---------- */
@@ -646,15 +662,18 @@ footer a:hover { color: var(--text); }
         <h2>Seven screens that run a working day.</h2>
         <p>Swipe sideways. Everything is rendered on the phone, from the work board to the invoice PDFs.</p>
       </div>
-      <div class="shots">
-        <div class="shot"><div class="frame"><img src="assets/screens/01-today.jpg" width="640" height="1387" alt="Today screen" loading="lazy"></div><p>Today</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/02-customers.jpg" width="640" height="1387" alt="Customers screen" loading="lazy"></div><p>Customers</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/03-workboard.jpg" width="640" height="1387" alt="Work board" loading="lazy"></div><p>Work board</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/04-bookings.jpg" width="640" height="1387" alt="Bookings screen" loading="lazy"></div><p>Bookings</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/05-invoices.jpg" width="640" height="1387" alt="Invoices screen" loading="lazy"></div><p>Invoices</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/06-invoice-detail.jpg" width="640" height="1387" alt="Invoice detail" loading="lazy"></div><p>Invoice detail</p></div>
-        <div class="shot"><div class="frame"><img src="assets/screens/07-reports.jpg" width="640" height="1387" alt="Reports screen" loading="lazy"></div><p>Reports</p></div>
+      <div class="shots-wrap">
+        <div class="shots">
+          <div class="shot"><div class="frame"><img src="assets/screens/01-today.jpg" width="640" height="1387" alt="Today screen" loading="lazy"></div><p>Today</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/02-customers.jpg" width="640" height="1387" alt="Customers screen" loading="lazy"></div><p>Customers</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/03-workboard.jpg" width="640" height="1387" alt="Work board" loading="lazy"></div><p>Work board</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/04-bookings.jpg" width="640" height="1387" alt="Bookings screen" loading="lazy"></div><p>Bookings</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/05-invoices.jpg" width="640" height="1387" alt="Invoices screen" loading="lazy"></div><p>Invoices</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/06-invoice-detail.jpg" width="640" height="1387" alt="Invoice detail" loading="lazy"></div><p>Invoice detail</p></div>
+          <div class="shot"><div class="frame"><img src="assets/screens/07-reports.jpg" width="640" height="1387" alt="Reports screen" loading="lazy"></div><p>Reports</p></div>
+        </div>
       </div>
+      <p class="shots-hint">Swipe to see all seven →</p>
     </div>
   </section>
 
